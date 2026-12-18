@@ -171,10 +171,14 @@ header.scrolled .lang{border-color:var(--line)}
   letter-spacing:.06em;color:rgba(255,255,255,.85);padding:5px 11px;border-radius:40px;transition:all .25s;
 }
 header.scrolled .lang button{color:var(--ink-soft)}
-.lang button.active{background:var(--sand-btn);color:#fff}
-.menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+.lang button.active,header.scrolled .lang button.active{background:var(--sand-btn);color:#fff}
+.navlinks{display:contents}
+.menu-btn{display:none;background:none;border:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;padding:0;margin:-5px -10px -5px 0}
 .menu-btn span{width:24px;height:2px;background:var(--white);transition:.3s}
 header.scrolled .menu-btn span{background:var(--ink)}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b2820}
@@ -330,16 +334,32 @@ footer a:hover{color:var(--sand)}
   .gallery{grid-auto-rows:200px}
   .g1,.g2,.g3{grid-column:span 12;grid-row:span 1}
   .g1{grid-row:span 1}
-  nav a.navlink{display:none}
+  nav{gap:8px}
+  .menu-btn{display:flex}
+  .navlinks{display:none}
+  header.menu-open{background:var(--paper)}
+  header.menu-open .navlinks{
+    display:block;position:absolute;top:100%;left:0;right:0;background:var(--paper);
+    padding:6px 28px 18px;border-top:1px solid var(--line);box-shadow:0 18px 30px rgba(35,32,25,.12);
+    max-height:calc(100vh - 100%);overflow-y:auto;
+  }
+  nav a.navlink{display:block;margin:0;padding:14px 0;font-size:1rem;border-bottom:1px solid var(--line)}
+  nav a.navlink:last-child{border-bottom:none}
 }
 @media(max-width:520px){
   .stats,.bld-grid,.facts{grid-template-columns:1fr}
   .wrap{padding:0 20px}
   header{padding:14px 18px}
+  header.scrolled{padding:12px 18px}
+  header.menu-open .navlinks{padding:6px 18px 18px}
   .brand{font-size:1.05rem}
-  .menu-btn{display:none}
   .lang button{padding:5px 9px;font-size:.68rem}
   .hero-inner{padding-bottom:12vh}
+}
+@media(max-width:360px){
+  nav{gap:2px}
+  .brand{font-size:.95rem}
+  .lang button{padding:5px 7px}
 }
 </style>
 </head>
@@ -348,17 +368,19 @@ footer a:hover{color:var(--sand)}
 <header id="header">
   <div class="brand">Vecāķu&nbsp;prospekts&nbsp;<b>205</b></div>
   <nav>
+    <div class="navlinks" id="navLinks">
     <a class="navlink" href="#opportunity" data-i18n="nav.opportunity">Iespēja</a>
     <a class="navlink" href="#finance" data-i18n="nav.finance">Finanses</a>
     <a class="navlink" href="#location" data-i18n="nav.location">Atrašanās vieta</a>
     <a class="navlink" href="#numbers" data-i18n="nav.numbers">Skaitļos</a>
     <a class="navlink" href="#contact" data-i18n="nav.contact">Kontakti</a>
+    </div>
     <div class="lang">
       <button data-lang="lv" class="active">LV</button>
       <button data-lang="en">EN</button>
       <button data-lang="ru">RU</button>
     </div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Izvēlne" data-i18n-aria="nav.menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
   </nav>
 </header>
 
@@ -619,7 +641,7 @@ footer a:hover{color:var(--sand)}
 const I18N = {
   lv:{
     "fin.v1":"€6,98","fin.v1u":" milj.","fin.v2":"€1,16","fin.v2u":" milj.","fin.v3":"16,7","fin.v3u":" %","fin.v4":"6,0","num.v10":"87,5","unit.m2":" m²","inv.aAmount":"€4,5–5,0 milj.",
-    "nav.opportunity":"Iespēja","nav.finance":"Finanses","nav.location":"Atrašanās vieta","nav.numbers":"Skaitļos","nav.contact":"Kontakti",
+    "nav.opportunity":"Iespēja","nav.finance":"Finanses","nav.location":"Atrašanās vieta","nav.numbers":"Skaitļos","nav.contact":"Kontakti","nav.menu":"Izvēlne",
     "hero.eyebrow":"Investīciju iespēja · Vecāķi, Rīga","hero.title":"Gatavs attīstības projekts 300 m no jūras",
     "hero.lead":"4842 m² zemes ar izstrādātu tehnisko projektu mazstāvu apbūvei Vecāķu priežu silā. Iespēja vienam investoram vai attīstītājam — zeme, tehniskais projekts un potenciāls vienā darījumā.",
     "hero.cta1":"Pieprasīt investīciju memorandu","hero.cta2":"Iepazīt projektu","hero.scroll":"Ritiniet",
@@ -671,7 +693,7 @@ const I18N = {
   },
   en:{
     "fin.v1":"€6.98","fin.v1u":"M","fin.v2":"€1.16","fin.v2u":"M","fin.v3":"16.7","fin.v3u":"%","fin.v4":"6.0","num.v10":"87.5","unit.m2":" m²","inv.aAmount":"€4.5M – €5.0M",
-    "nav.opportunity":"Opportunity","nav.finance":"Finance","nav.location":"Location","nav.numbers":"In numbers","nav.contact":"Contact",
+    "nav.opportunity":"Opportunity","nav.finance":"Finance","nav.location":"Location","nav.numbers":"In numbers","nav.contact":"Contact","nav.menu":"Menu",
     "hero.eyebrow":"Investment opportunity · Vecāķi, Riga","hero.title":"A ready-to-build development project, 300 m from the sea",
     "hero.lead":"4842 m² of land with a developed technical design for low-rise housing in the Vecāķi pine forest. An opportunity for a single investor or developer — land, technical design and upside in one deal.",
     "hero.cta1":"Request investment memorandum","hero.cta2":"Explore the project","hero.scroll":"Scroll",
@@ -723,7 +745,7 @@ const I18N = {
   },
   ru:{
     "fin.v1":"€6,98","fin.v1u":" млн","fin.v2":"€1,16","fin.v2u":" млн","fin.v3":"16,7","fin.v3u":" %","fin.v4":"6,0","num.v10":"87,5","unit.m2":" м²","inv.aAmount":"€4,5–5,0 млн",
-    "nav.opportunity":"Возможность","nav.finance":"Финансы","nav.location":"Расположение","nav.numbers":"В цифрах","nav.contact":"Контакты",
+    "nav.opportunity":"Возможность","nav.finance":"Финансы","nav.location":"Расположение","nav.numbers":"В цифрах","nav.contact":"Контакты","nav.menu":"Меню",
     "hero.eyebrow":"Инвестиционная возможность · Вецаки, Рига","hero.title":"Готовый девелоперский проект в 300 м от моря",
     "hero.lead":"4842 м² земли с разработанным техническим проектом малоэтажной застройки в сосновом бору Вецаки. Возможность для одного инвестора или девелопера — земля, технический проект и потенциал в одной сделке.",
     "hero.cta1":"Запросить инвестиционный меморандум","hero.cta2":"Изучить проект","hero.scroll":"Листайте",
@@ -781,6 +803,10 @@ function applyLang(lang){
     const k = el.getAttribute('data-i18n');
     if(I18N[lang] && I18N[lang][k] !== undefined) el.textContent = I18N[lang][k];
   });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{
+    const t = I18N[lang] && I18N[lang][el.getAttribute('data-i18n-aria')];
+    if(t) el.setAttribute('aria-label', t);
+  });
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
   try{ localStorage.setItem('v205_lang', lang); }catch(e){}
 }
@@ -794,8 +820,22 @@ applyLang(saved);
 
 /* ---------- header scroll ---------- */
 const header=document.getElementById('header');
-const onScroll=()=>header.classList.toggle('scrolled', window.scrollY>60);
+const menuOpen=()=>header.classList.contains('menu-open');
+const onScroll=()=>header.classList.toggle('scrolled', window.scrollY>60 || menuOpen());
 onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+/* ---------- mobile menu ---------- */
+const menuBtn=document.getElementById('menuBtn');
+function setMenu(open){
+  header.classList.toggle('menu-open', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  onScroll();
+}
+menuBtn.addEventListener('click',()=>setMenu(!menuOpen()));
+document.getElementById('navLinks').addEventListener('click',e=>{ if(e.target.closest('a')) setMenu(false); });
+document.addEventListener('click',e=>{ if(menuOpen() && !header.contains(e.target)) setMenu(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && menuOpen()){ setMenu(false); menuBtn.focus(); } });
+window.matchMedia('(min-width:901px)').addEventListener('change',e=>{ if(e.matches) setMenu(false); });
 
 /* ---------- reveal on scroll ---------- */
 const io=new IntersectionObserver((entries)=>{
