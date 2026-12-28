@@ -194,6 +194,8 @@ header.scrolled .menu-btn span{background:var(--ink)}
 .hero .eyebrow{color:#e9d9be}
 .hero h1{font-size:clamp(2.6rem,6.5vw,5.2rem);max-width:14ch;margin-bottom:22px;text-shadow:0 2px 30px rgba(0,0,0,.3)}
 .hero p.lead{font-size:clamp(1rem,1.6vw,1.28rem);max-width:46ch;color:#fff;font-weight:400;margin-bottom:34px}
+/* datorā hero teksts centrēts */
+@media(min-width:901px){.hero-inner{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:max(9vh,110px)}.hero .cta-row{justify-content:center}.hero .hero-inner::before{-webkit-mask-image:none;mask-image:none}.hero h1{max-width:22ch;font-size:clamp(2.6rem,min(6vw,9.5vh),5rem);text-wrap:balance}.hero p.lead{max-width:62ch;margin-bottom:28px}.hero{padding-top:100px}}
 .cta-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .btn{
   display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:44px;
