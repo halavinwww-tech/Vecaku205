@@ -163,7 +163,7 @@ header.scrolled{background:rgba(250,247,242,.92);backdrop-filter:blur(10px);padd
 .brand b{color:var(--sand)}
 header.scrolled .brand{color:var(--ink)}
 nav{display:flex;align-items:center;gap:30px}
-nav a.navlink{font-size:.82rem;letter-spacing:.04em;color:rgba(255,255,255,.9);font-weight:400;transition:color .3s}
+nav a.navlink{font-size:.82rem;letter-spacing:.04em;color:#fff;font-weight:400;transition:color .3s}
 header.scrolled nav a.navlink{color:var(--ink-soft)}
 nav a.navlink:hover{color:var(--sand)}
 nav a.navlink{display:inline-block;padding:11px 0;margin:-11px 0}
@@ -171,7 +171,7 @@ nav a.navlink{display:inline-block;padding:11px 0;margin:-11px 0}
 header.scrolled .lang{border-color:var(--line)}
 .lang button{
   background:none;border:none;cursor:pointer;font:inherit;font-size:.72rem;font-weight:600;
-  letter-spacing:.06em;color:rgba(255,255,255,.85);padding:5px 11px;border-radius:40px;transition:all .25s;
+  letter-spacing:.06em;color:#fff;padding:5px 11px;border-radius:40px;transition:all .25s;
 }
 header.scrolled .lang button{color:var(--ink-soft)}
 .lang button.active,header.scrolled .lang button.active{background:var(--sand-btn);color:#fff}
@@ -186,7 +186,7 @@ header.scrolled .menu-btn span{background:var(--ink)}
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b2820}
 .hero-bg{position:absolute;inset:0;background:url('assets/hero.jpg') center 35%/cover no-repeat;transform:scale(1.05)}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,.35) 0%,rgba(20,18,14,.05) 35%,rgba(20,18,14,.55) 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,14,.66) 0,rgba(20,18,14,.56) 80px,rgba(20,18,14,.05) max(35%,220px),rgba(20,18,14,.55) 100%)}
 .hero-inner{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px 9vh}
 /* dark layer behind the hero text only, so it stays readable (AA) on the light photo */
 .hero-inner::before{content:"";position:absolute;z-index:-1;top:-200px;bottom:-140px;left:calc(50% - 50vw);width:100vw;background:linear-gradient(180deg,rgba(20,18,14,0) 0,rgba(20,18,14,.22) 80px,rgba(20,18,14,.64) 200px)}
@@ -310,7 +310,7 @@ figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 20px 16px;back
 form{background:rgba(255,255,255,.06);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);padding:34px;border-radius:16px}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
-.field input,.field textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:13px 15px;color:#fff;font:inherit;font-size:.95rem;transition:border-color .3s}
+.field input,.field textarea{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);border-radius:10px;padding:13px 15px;color:#fff;font:inherit;font-size:1rem;transition:border-color .3s}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--sand)}
 .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
 form .btn-primary{width:100%;justify-content:center;border:none}
@@ -373,7 +373,8 @@ footer a:hover{color:var(--sand)}
   .lang button{padding:5px 7px}
 }
 .skip-link{position:absolute;left:-9999px;top:8px;z-index:10000;background:#fff;color:#000;padding:11px 16px;border-radius:6px;font-weight:600}.skip-link:focus{left:8px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--sand)!important;outline-offset:2px}
+/* two-tone ring: visible on both light and dark backgrounds */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--ink)!important;outline-offset:2px;box-shadow:0 0 0 2px #fff!important}
 .form-note a{color:inherit;text-decoration:underline}
 .bld .tag{color:var(--sand-ink)}
 </style>
